@@ -2,6 +2,8 @@
 
 ### Your Campus. Your Community.
 
+🚀 **Live Demo:** [Visit Campusly](https://campusly-ku6a.onrender.com)
+
 Campusly is a student-focused platform designed to simplify campus life by bringing student housing, roommate discovery, marketplace listings, events, internships, and community interactions together in one place.
 
 Whether students are looking for accommodation, selling pre-owned items, discovering opportunities, or connecting with other students, Campusly provides a centralized space to make campus life easier and more connected.
