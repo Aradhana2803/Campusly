@@ -1,0 +1,20 @@
+{% load static %}<article class="listing">
+  <div class="listing-img">
+    {% if post.image %}<img src="{{ post.image.url }}" alt="{{ post.title }}" loading="lazy">{% endif %}
+    {% if not post.is_open %}<span class="badge warn">{{ post.get_status_display }}</span>{% else %}<span class="badge">{{ post.kind_label }}</span>{% endif %}
+  </div>
+  {% if user.is_authenticated %}
+  <form class="save" method="post" action="{% url 'posts:toggle_save' post.pk %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+    <button class="icon-btn" aria-pressed="{% if post.is_saved %}true{% else %}false{% endif %}" aria-label="{% if post.is_saved %}Remove from saved{% else %}Save{% endif %}: {{ post.title }}"><svg class="i"><use href="#i-heart"/></svg></button>
+  </form>
+  {% endif %}
+  <div class="listing-body">
+    <h3><a href="{% url 'posts:post_detail' post.pk %}">{{ post.title }}</a></h3>
+    <div class="price">{% if post.price is not None %}₹{{ post.price|floatformat:"0g" }}<small>{{ post.price_suffix }}</small>{% else %}{{ post.price_fallback }}{% endif %}</div>
+    <div class="meta"><svg class="i"><use href="#i-pin"/></svg><span>{{ post.location }}</span></div>
+    <div class="seller">
+      <img class="avatar" loading="lazy" src="{% if post.user.profile.profile_photo %}{{ post.user.profile.profile_photo.url }}{% else %}{% static 'img/brand/avatar.svg' %}{% endif %}" alt="">
+      <span>{{ post.user.first_name|default:post.user.username }}</span>
+    </div>
+  </div>
+</article>

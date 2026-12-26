@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}New message · Campusly{% endblock %}
+{% block content %}
+<div class="wrap narrow page"><div class="card">
+  <h1>Message {{ post.user.first_name|default:post.user.username }}</h1>
+  <p class="muted">About “{{ post.title }}”</p>
+  <form method="post">{% csrf_token %}{% include 'components/form.html' %}<div class="row"><button class="btn primary">Send message</button><a class="btn" href="{% url 'posts:post_detail' post.pk %}">Cancel</a></div></form>
+</div></div>
+{% endblock %}

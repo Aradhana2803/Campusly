@@ -1,0 +1,10 @@
+{% extends 'accounts/_auth_base.html' %}
+{% block title %}Register · Campusly{% endblock %}
+{% block panel %}
+<h1>Join your campus</h1><p class="muted">Free, and it takes a minute.</p>
+<form method="post" novalidate>{% csrf_token %}{% if request.GET.next %}<input type="hidden" name="next" value="{{ request.GET.next }}">{% endif %}
+  {% include 'components/form.html' %}
+  <button class="btn primary block">Create account</button>
+</form>
+<p class="small" style="margin-top:1rem">Already registered? <a href="{% url 'accounts:login' %}">Log in</a></p>
+{% endblock %}

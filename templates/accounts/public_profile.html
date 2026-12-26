@@ -1,0 +1,16 @@
+{% extends 'base.html' %}{% load static %}
+{% block title %}{{ member.first_name|default:member.username }} · Campusly{% endblock %}
+{% block content %}
+<div class="wrap page">
+  {% if not profile.public_profile %}<div class="alert info">Your profile is private. Only you can see this page.</div>{% endif %}
+  <div class="row" style="margin:1rem 0">
+    <img class="avatar lg" src="{% if profile.profile_photo %}{{ profile.profile_photo.url }}{% else %}{% static 'img/brand/avatar.svg' %}{% endif %}" alt="">
+    <div><h1>{{ member.first_name|default:member.username }}</h1><div class="muted">@{{ member.username }}{% if profile.show_college and profile.college %} · {{ profile.college }}{% endif %}{% if profile.location %} · {{ profile.location }}{% endif %}</div></div>
+  </div>
+  {% if profile.bio %}<p>{{ profile.bio }}</p>{% endif %}
+  <div class="chips">{% for i in profile.interest_list %}<span class="badge">{{ i }}</span>{% endfor %}</div>
+  <div class="head section" style="padding-bottom:0"><h2>Open listings</h2></div>
+  {% if posts %}<div class="grid">{% for post in posts %}{% include 'components/listing_card.html' %}{% endfor %}</div>
+  {% else %}{% include 'components/empty.html' with title='No open listings' text='Check back later.' %}{% endif %}
+</div>
+{% endblock %}

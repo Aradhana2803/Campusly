@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}Delete listing · Campusly{% endblock %}
+{% block content %}
+<div class="wrap narrow page"><div class="card">
+  <h1>Delete this listing?</h1>
+  <p><strong>{{ post.title }}</strong> will disappear from Campusly. If it sold or was rented, you can change its status instead and keep the record.</p>
+  <form method="post" class="row">{% csrf_token %}<button class="btn primary">Yes, delete it</button><a class="btn" href="{% url 'posts:post_detail' post.pk %}">Keep it</a></form>
+</div></div>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends 'base.html' %}{% load static %}
+{% block content %}
+<section class="hero">
+  <div class="wrap hero-in">
+    <div>
+      <p class="eyebrow">Your Campus. Your Community.</p>
+      <h1>Everything Campus Life Needs. <em>All in One Place.</em></h1>
+      <p class="lead">Find your space, discover your community, buy and sell essentials, and make campus life easier with Campusly.</p>
+      <div class="row">
+        <a class="btn primary" href="{% url 'accounts:register' %}">Create free account</a>
+        <a class="btn" href="{% url 'accounts:login' %}">Log in</a>
+      </div>
+    </div>
+    <div class="art">
+      <img src="{% static 'img/brand/campus.svg' %}" alt="Illustration of a campus hall among autumn trees" width="560" height="440">
+      {% for post in latest|slice:":2" %}
+      <a class="float {% cycle 'a' 'b' %}" href="{% url 'posts:post_detail' post.pk %}">
+        {% if post.image %}<img src="{{ post.image.url }}" alt="">{% endif %}
+        <span><b>{{ post.title }}</b>{% if post.price is not None %}₹{{ post.price|floatformat:"0g" }}{% else %}{{ post.location }}{% endif %}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section"><div class="wrap">
+  <div class="head"><div><p class="eyebrow">Marketplace</p><h2>Pre-loved essentials from students nearby</h2></div><a class="btn" href="{% url 'posts:post_list' %}?section=market">Browse marketplace</a></div>
+  {% if market %}<div class="grid">{% for post in market %}{% include 'components/listing_card.html' %}{% endfor %}</div>
+  {% else %}{% include 'components/empty.html' with title='No items yet' text='Be the first to list something for sale.' %}{% endif %}
+</div></section>
+
+<section class="section alt"><div class="wrap">
+  <div class="head"><div><p class="eyebrow">Student housing</p><h2>Rooms, flats and roommates</h2></div><a class="btn" href="{% url 'posts:post_list' %}?section=housing">See all housing</a></div>
+  {% if housing %}<div class="grid three">{% for post in housing %}{% include 'components/listing_card.html' %}{% endfor %}</div>
+  {% else %}{% include 'components/empty.html' with title='No rooms listed yet' text='Have a spare bed? List it here.' %}{% endif %}
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="head"><h2>Made for how students actually live</h2></div>
+  <div class="grid three">
+    <div class="card feature"><svg class="i"><use href="#i-calendar"/></svg><h3>Events and internships</h3><p>Fests, workshops, hackathons and openings posted by people on your campus.</p></div>
+    <div class="card feature"><svg class="i"><use href="#i-chat"/></svg><h3>Private messages</h3><p>Ask about a listing without posting your number anywhere public.</p></div>
+    <div class="card feature"><svg class="i"><use href="#i-heart"/></svg><h3>Save for later</h3><p>Keep the rooms and deals you like in one list and compare them when you are ready.</p></div>
+  </div>
+</div></section>
+
+<section class="section alt"><div class="wrap safety">
+  <div><p class="eyebrow">Trust and safety</p><h2>Deal with care</h2><p class="muted">Campusly does not handle payments or check identities, so a few habits matter.</p></div>
+  <ul class="ticks">
+    <li><svg class="i"><use href="#i-check"/></svg><span>See a room in person before paying any deposit.</span></li>
+    <li><svg class="i"><use href="#i-check"/></svg><span>Meet in a public place to exchange items and money.</span></li>
+    <li><svg class="i"><use href="#i-check"/></svg><span>Phone numbers are hidden from visitors, and owners can hide them entirely.</span></li>
+    <li><svg class="i"><use href="#i-check"/></svg><span>Report anything suspicious. Moderators can remove listings.</span></li>
+  </ul>
+</div></section>
+
+<section class="section band"><div class="wrap narrow">
+  <h2>Your next room, textbook or teammate is nearby</h2>
+  <div class="row" style="justify-content:center;margin-top:1.25rem">
+    <a class="btn primary" href="{% url 'accounts:register' %}">Join Campusly</a>
+    <a class="btn" href="{% url 'posts:post_list' %}">Look around first</a>
+  </div>
+</div></section>
+{% endblock %}

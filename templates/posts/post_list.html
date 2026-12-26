@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block title %}{{ heading }} · Campusly{% endblock %}
+{% block content %}
+<div class="wrap page">
+  <div class="head"><div><h1>{{ heading }}</h1><p aria-live="polite">{{ page_obj.paginator.count }} listing{{ page_obj.paginator.count|pluralize }}{% if f.q %} for “{{ f.q }}”{% endif %}</p></div><a class="btn primary" href="{% url 'posts:post_create' %}">New listing</a></div>
+
+  {% if f.section == 'market' %}
+  <div class="tiles" style="margin-bottom:1.25rem">
+    <a class="tile" href="?section=market&amp;item=ELECTRONICS"><svg class="i"><use href="#i-laptop"/></svg>Electronics</a>
+    <a class="tile" href="?section=market&amp;item=BOOKS"><svg class="i"><use href="#i-book"/></svg>Books</a>
+    <a class="tile" href="?section=market&amp;item=FURNITURE"><svg class="i"><use href="#i-sofa"/></svg>Furniture</a>
+    <a class="tile" href="?section=market&amp;item=CLOTHING"><svg class="i"><use href="#i-shirt"/></svg>Clothing</a>
+    <a class="tile" href="?section=market&amp;item=STATIONERY"><svg class="i"><use href="#i-pen"/></svg>Stationery</a>
+    <a class="tile" href="?section=market&amp;item=SPORTS"><svg class="i"><use href="#i-ball"/></svg>Sports</a>
+    <a class="tile" href="?section=market&amp;item=ACCESSORIES"><svg class="i"><use href="#i-watch"/></svg>Accessories</a>
+    <a class="tile" href="?section=market&amp;item=OTHER"><svg class="i"><use href="#i-box"/></svg>Other</a>
+  </div>
+  {% endif %}
+
+  <form class="card filters" method="get" style="margin-bottom:1.5rem">
+    {% if f.section %}<input type="hidden" name="section" value="{{ f.section }}">{% endif %}
+    <div class="cols">
+      <div class="field"><label for="q">Search</label><input id="q" name="q" type="search" value="{{ f.q }}" placeholder="Laptop, PG, hackathon"></div>
+      <div class="field"><label for="location">Location</label><input id="location" name="location" value="{{ f.location }}"></div>
+      <div class="field"><label for="sort">Sort by</label><select id="sort" name="sort">{% for v, l in sorts %}<option value="{{ v }}" {% if f.sort == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+    </div>
+    <details {% if f.category or f.item or f.room or f.min or f.max or f.closed %}open{% endif %}>
+      <summary><svg class="i"><use href="#i-filter"/></svg>More filters</summary>
+      <div class="cols">
+        {% if f.section != 'market' %}<div class="field"><label for="category">Category</label><select id="category" name="category"><option value="">All</option>{% for v, l in categories %}<option value="{{ v }}" {% if f.category == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>{% endif %}
+        {% if f.section == 'market' or not f.section %}<div class="field"><label for="item">Item type</label><select id="item" name="item"><option value="">All</option>{% for v, l in item_types %}<option value="{{ v }}" {% if f.item == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>{% endif %}
+        {% if f.section == 'housing' %}<div class="field"><label for="room">Room type</label><select id="room" name="room"><option value="">Any</option>{% for v, l in room_types %}<option value="{{ v }}" {% if f.room == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>{% endif %}
+        <div class="field"><label for="min">Min price (₹)</label><input id="min" name="min" type="number" min="0" value="{{ f.min }}"></div>
+        <div class="field"><label for="max">Max price (₹)</label><input id="max" name="max" type="number" min="0" value="{{ f.max }}"></div>
+      </div>
+      <label class="check"><input type="checkbox" name="closed" value="1" {% if f.closed %}checked{% endif %}>Include sold, rented and closed</label>
+    </details>
+    <div class="row"><button class="btn primary">Apply</button>{% if has_filters %}<a href="?{% if f.section %}section={{ f.section }}{% endif %}">Clear filters</a>{% endif %}</div>
+  </form>
+
+  {% if people %}
+  <div style="margin-bottom:1.5rem"><h2>Students</h2><div class="chips">{% for p in people %}<a class="chip" href="{% url 'accounts:public_profile' p.username %}">{{ p.first_name|default:p.username }} <span class="muted">@{{ p.username }}</span></a>{% endfor %}</div></div>
+  {% endif %}
+
+  {% if page_obj.object_list %}
+  <div class="grid">{% for post in page_obj.object_list %}{% include 'components/listing_card.html' %}{% endfor %}</div>
+  {% include 'components/pagination.html' %}
+  {% else %}
+  {% url 'posts:post_list' as browse %}
+  {% include 'components/empty.html' with title='No listings match' text='Try fewer filters or a different word.' href=browse cta='Show everything' %}
+  {% endif %}
+</div>
+{% endblock %}

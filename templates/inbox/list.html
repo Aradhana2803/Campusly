@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}Messages · Campusly{% endblock %}
+{% block content %}
+<div class="wrap narrow page">
+  <h1>Messages</h1>
+  {% if page_obj.object_list %}<div class="card"><ul class="list">{% for t in page_obj %}<li class="{% if t.unread %}unread{% endif %}"><span class="grow"><a href="{% url 'inbox:thread' t.pk %}">{{ t.partner.first_name|default:t.partner.username }}</a><br><span class="muted small">About {{ t.post.title }} · {{ t.updated_at|timesince }} ago</span></span>{% if t.unread %}<span class="badge">{{ t.unread }} new</span>{% endif %}</li>{% endfor %}</ul></div>{% include 'components/pagination.html' %}
+  {% else %}{% include 'components/empty.html' with title='No messages yet' text='Use the Message button on a listing to start a conversation.' %}{% endif %}
+</div>
+{% endblock %}

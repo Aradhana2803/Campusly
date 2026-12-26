@@ -1,0 +1,48 @@
+{% comment %}Shared create/edit form. mode is "create" or "edit".{% endcomment %}
+<div class="wrap narrow page">
+  <h1>{% if mode == 'edit' %}Edit listing{% else %}New listing{% endif %}</h1>
+  <p class="muted">{% if mode == 'edit' %}Changes go live when you save. {{ post.get_expiry_display }}.{% else %}Your listing stays live for 30 days.{% endif %}</p>
+  <form method="post" enctype="multipart/form-data" class="stack" novalidate>
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="alert error">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+    {% if form.errors %}<div class="alert error" role="alert">Please fix the fields marked below.</div>{% endif %}
+    <section class="card">
+      {% include 'components/field.html' with field=form.category %}
+      <div data-for="BUY_SELL">{% include 'components/field.html' with field=form.item_type %}</div>
+      {% include 'components/field.html' with field=form.title %}
+      {% include 'components/field.html' with field=form.description %}
+      <div class="cols">
+        {% include 'components/field.html' with field=form.price %}
+        {% include 'components/field.html' with field=form.location %}
+      </div>
+    </section>
+    <section class="card" data-for="FLAT_PG ROOMMATE">
+      <h2>Room details</h2>
+      <div class="cols">
+        {% include 'components/field.html' with field=form.room_type %}
+        {% include 'components/field.html' with field=form.available_from %}
+      </div>
+      <fieldset><legend>Amenities</legend><div class="checks">{% for box in form.amenities %}<label class="check">{{ box.tag }}{{ box.choice_label }}</label>{% endfor %}</div></fieldset>
+    </section>
+    <section class="card" data-for="EVENT">{% include 'components/field.html' with field=form.event_date %}</section>
+    <section class="card">
+      <div class="field{% if form.images.errors %} invalid{% endif %}">
+        <label for="{{ form.images.id_for_label }}">Photos (1 to 5, up to 5 MB each)</label>
+        {% if mode == 'edit' %}
+        <div class="chips" style="margin-bottom:.75rem">
+          {% if post.image %}<label class="check"><img class="thumb" src="{{ post.image.url }}" alt="Cover photo"><input type="checkbox" name="remove_images" value="cover">Remove cover</label>{% endif %}
+          {% for extra in post.extra_images.all %}<label class="check"><img class="thumb" src="{{ extra.image.url }}" alt="Photo {{ forloop.counter|add:1 }}"><input type="checkbox" name="remove_images" value="{{ extra.pk }}">Remove</label>{% endfor %}
+        </div>
+        {% endif %}
+        {{ form.images }}
+        {% if form.images.errors %}<ul class="error">{% for e in form.images.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+      </div>
+    </section>
+    <section class="card">
+      {% include 'components/field.html' with field=form.phone %}
+      <label class="check">{{ form.show_phone }}{{ form.show_phone.label }}</label>
+    </section>
+    <div class="row"><button class="btn primary">{% if mode == 'edit' %}Save changes{% else %}Publish listing{% endif %}</button>
+      <a class="btn" href="{% if mode == 'edit' %}{% url 'posts:post_detail' post.pk %}{% else %}{% url 'posts:post_list' %}{% endif %}">Cancel</a></div>
+  </form>
+</div>

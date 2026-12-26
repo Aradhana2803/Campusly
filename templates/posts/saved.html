@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}Saved · Campusly{% endblock %}
+{% block content %}
+<div class="wrap page">
+  <div class="head"><h1>Saved listings</h1></div>
+  {% if posts %}<div class="grid">{% for post in posts %}{% include 'components/listing_card.html' %}{% endfor %}</div>{% include 'components/pagination.html' %}
+  {% else %}{% url 'posts:post_list' as browse %}{% include 'components/empty.html' with title='Nothing saved yet' text='Tap the heart on a listing to keep it here.' href=browse cta='Browse listings' %}{% endif %}
+</div>
+{% endblock %}

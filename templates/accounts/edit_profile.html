@@ -1,0 +1,25 @@
+{% extends 'base.html' %}{% load static %}
+{% block title %}Edit profile · Campusly{% endblock %}
+{% block content %}
+<div class="wrap narrow page">
+  <h1>Edit profile</h1>
+  <form method="post" enctype="multipart/form-data" class="stack" novalidate>{% csrf_token %}
+    {% if form.errors %}<div class="alert error" role="alert">Please fix the fields marked below.</div>{% endif %}
+    <section class="card">
+      <div class="row" style="margin-bottom:1rem"><img class="avatar lg" src="{% if profile.profile_photo %}{{ profile.profile_photo.url }}{% else %}{% static 'img/brand/avatar.svg' %}{% endif %}" alt="Current photo"></div>
+      {% include 'components/field.html' with field=form.profile_photo %}
+      {% include 'components/field.html' with field=form.first_name %}
+      {% include 'components/field.html' with field=form.bio %}
+      <div class="cols">{% include 'components/field.html' with field=form.college %}{% include 'components/field.html' with field=form.location %}</div>
+      {% include 'components/field.html' with field=form.interests %}
+      {% include 'components/field.html' with field=form.phone %}
+    </section>
+    <section class="card"><h2>Privacy</h2>
+      <label class="check">{{ form.public_profile }}{{ form.public_profile.label }}</label>
+      <label class="check">{{ form.show_college }}{{ form.show_college.label }}</label>
+      <label class="check">{{ form.allow_messages }}{{ form.allow_messages.label }}</label>
+    </section>
+    <div class="row"><button class="btn primary">Save profile</button><a class="btn" href="{% url 'accounts:profile' %}">Cancel</a></div>
+  </form>
+</div>
+{% endblock %}

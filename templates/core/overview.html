@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Moderation · Campusly{% endblock %}
+{% block content %}
+<div class="wrap page">
+  <div class="head"><h1>Moderation overview</h1><a class="btn" href="{% url 'admin:index' %}">Open Django admin</a></div>
+  <div class="grid">{% for label, value in stats %}<div class="card stat"><b>{{ value }}</b><span class="muted">{{ label }}</span></div>{% endfor %}</div>
+  <div class="grid three section" style="padding-bottom:0;align-items:start">
+    <section class="card"><h3>Listings by category</h3><ul class="list">{% for label, n in by_category %}<li><span class="grow">{{ label }}</span><b>{{ n }}</b></li>{% empty %}<li class="muted">No listings.</li>{% endfor %}</ul></section>
+    <section class="card"><h3>Reports waiting</h3><ul class="list">{% for r in queue %}<li><span class="grow"><a href="{% url 'posts:post_detail' r.post_id %}">{{ r.post.title }}</a><br><span class="muted small">{{ r.get_reason_display }} · {{ r.user.username }}</span></span><a href="{% url 'admin:posts_post_change' r.post_id %}">Review</a></li>{% empty %}<li class="muted">Nothing to review.</li>{% endfor %}</ul></section>
+  </div>
+</div>
+{% endblock %}

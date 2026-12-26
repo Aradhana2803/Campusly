@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}Notifications · Campusly{% endblock %}
+{% block content %}
+<div class="wrap narrow page">
+  <div class="head"><h1>Notifications</h1>{% if unread_notifications %}<form method="post" action="{% url 'inbox:read_all' %}">{% csrf_token %}<button class="btn sm">Mark all read</button></form>{% endif %}</div>
+  {% if page_obj.object_list %}<div class="card"><ul class="list">{% for n in page_obj %}<li class="{% if not n.read %}unread{% endif %}"><form class="grow" method="post" action="{% url 'inbox:open' n.pk %}">{% csrf_token %}<button class="linklike {% if not n.read %}unread{% endif %}">{{ n.text }}<br><span class="muted small">{{ n.get_kind_display }} · {{ n.created_at|timesince }} ago</span></button></form>{% if not n.read %}<span class="badge">New</span>{% endif %}</li>{% endfor %}</ul></div>{% include 'components/pagination.html' %}
+  {% else %}{% include 'components/empty.html' with title='All caught up' text='Messages, saves and account updates appear here.' %}{% endif %}
+</div>
+{% endblock %}

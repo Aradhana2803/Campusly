@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Report listing · Campusly{% endblock %}
+{% block content %}
+<div class="wrap narrow page"><div class="card">
+  <h1>Report listing</h1>
+  <p class="muted">“{{ post.title }}”. A moderator will review it. The owner is not told who reported.</p>
+  <form method="post">{% csrf_token %}
+    <fieldset><legend>{{ form.reason.label }}</legend>{% for radio in form.reason %}{% if radio.data.value %}<label class="check">{{ radio.tag }}{{ radio.choice_label }}</label>{% endif %}{% endfor %}
+    {% if form.reason.errors %}<ul class="error">{% for e in form.reason.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}</fieldset>
+    <div class="row"><button class="btn primary">Send report</button><a class="btn" href="{% url 'posts:post_detail' post.pk %}">Cancel</a></div>
+  </form>
+</div></div>
+{% endblock %}

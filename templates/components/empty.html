@@ -1,0 +1,6 @@
+{% load static %}<div class="empty">
+  <img src="{% static 'img/brand/empty.svg' %}" alt="">
+  <h3>{{ title }}</h3>
+  <p class="muted">{{ text }}</p>
+  {% if href %}<a class="btn primary" href="{{ href }}">{{ cta }}</a>{% endif %}
+</div>

@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}My listings · Campusly{% endblock %}
+{% block content %}
+<div class="wrap page">
+  <div class="head"><h1>My listings</h1><a class="btn primary" href="{% url 'posts:post_create' %}">New listing</a></div>
+  {% if page_obj.object_list %}
+  <div class="card"><ul class="list">
+    {% for post in page_obj %}
+    <li style="flex-wrap:wrap">
+      {% if post.image %}<img class="thumb" src="{{ post.image.url }}" alt="">{% endif %}
+      <span class="grow" style="min-width:160px"><a href="{% url 'posts:post_detail' post.pk %}"><strong>{{ post.title }}</strong></a><br><span class="muted small">{{ post.get_category_display }} · {{ post.get_expiry_display }}</span></span>
+      <span class="badge {% if post.is_open %}olive{% else %}warn{% endif %}">{{ post.get_status_display }}</span>
+      <a class="btn sm" href="{% url 'posts:post_edit' post.pk %}">Edit</a>
+      <a class="btn sm danger" href="{% url 'posts:post_delete' post.pk %}">Delete</a>
+    </li>
+    {% endfor %}
+  </ul></div>
+  {% include 'components/pagination.html' %}
+  {% else %}{% url 'posts:post_create' as create %}{% include 'components/empty.html' with title='No listings yet' text='Sell an item, offer a room or share an event.' href=create cta='Create your first listing' %}{% endif %}
+</div>
+{% endblock %}

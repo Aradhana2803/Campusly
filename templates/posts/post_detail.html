@@ -1,0 +1,88 @@
+{% extends 'base.html' %}{% load static post_extras %}
+{% block title %}{{ post.title }} · Campusly{% endblock %}
+{% block content %}
+<div class="wrap page">
+  <p class="small"><a href="{% url 'posts:post_list' %}">Discover</a> / <a href="{% url 'posts:post_list' %}?category={{ post.category }}">{{ post.get_category_display }}</a></p>
+  <div class="row" style="margin-bottom:.5rem">
+    <span class="badge">{{ post.kind_label }}</span>
+    <span class="badge {% if post.is_open %}olive{% else %}warn{% endif %}">{{ post.get_status_display }}</span>
+    <span class="muted small">{{ post.get_expiry_display }} · Posted {{ post.created_at|timesince_short }}</span>
+  </div>
+  <h1>{{ post.title }}</h1>
+  <p class="meta"><svg class="i"><use href="#i-pin"/></svg><a href="https://www.openstreetmap.org/search?query={{ post.location|urlencode }}" target="_blank" rel="noopener noreferrer">{{ post.location }} (open map)</a></p>
+
+  <div class="split">
+    <div class="stack">
+      {% with photos=post.gallery %}
+      <div class="gallery">
+        {% if photos %}
+        <div class="track" tabindex="0" aria-label="Photos">{% for photo in photos %}<div class="slide"><img src="{{ photo.url }}" alt="{{ post.title }} photo {{ forloop.counter }}" {% if not forloop.first %}loading="lazy"{% endif %}></div>{% endfor %}</div>
+        {% if photos|length > 1 %}
+        <button type="button" class="icon-btn g-nav prev" data-dir="-1" aria-label="Previous photo"><svg class="i"><use href="#i-left"/></svg></button>
+        <button type="button" class="icon-btn g-nav next" data-dir="1" aria-label="Next photo"><svg class="i"><use href="#i-right"/></svg></button>
+        <span class="count">1/{{ photos|length }}</span>
+        {% endif %}
+        {% else %}<div class="slide listing-img"></div>{% endif %}
+      </div>
+      {% endwith %}
+      <section class="card"><h2>Details</h2><div class="prewrap">{{ post.description }}</div></section>
+      <section class="card">
+        <dl class="facts">
+          <div><dt>Category</dt><dd>{{ post.get_category_display }}</dd></div>
+          {% if post.item_type %}<div><dt>Item</dt><dd>{{ post.get_item_type_display }}</dd></div>{% endif %}
+          {% if post.room_type %}<div><dt>Room</dt><dd>{{ post.get_room_type_display }}</dd></div>{% endif %}
+          {% if post.available_from %}<div><dt>Available from</dt><dd>{{ post.available_from|date:"j M Y" }}</dd></div>{% endif %}
+          {% if post.event_date %}<div><dt>Event date</dt><dd>{{ post.event_date|date:"j M Y" }}</dd></div>{% endif %}
+          <div><dt>Listed</dt><dd>{{ post.created_at|date:"j M Y" }}</dd></div>
+          <div><dt>Expires</dt><dd>{{ post.get_expiry_date|date:"j M Y" }}</dd></div>
+        </dl>
+        {% if post.amenities %}<h3 style="margin-top:1rem">Amenities</h3><div class="chips">{% for a in post.amenities %}<span class="badge olive">{{ a }}</span>{% endfor %}</div>{% endif %}
+      </section>
+    </div>
+
+    <aside class="stack sticky">
+      <div class="card">
+        <div class="big-price">{% if post.price is not None %}₹{{ post.price|floatformat:"0g" }}<small class="muted small">{{ post.price_suffix }}</small>{% else %}{{ post.price_fallback }}{% endif %}</div>
+        <div class="stack">
+        {% if is_owner %}
+          <a class="btn primary block" href="{% url 'posts:post_edit' post.pk %}">Edit listing</a>
+          <form method="post" action="{% url 'posts:set_status' post.pk %}">{% csrf_token %}
+            <div class="field"><label for="status">Status</label><select id="status" name="status">{% for v, l in statuses %}<option value="{{ v }}" {% if post.status == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+            <button class="btn block">Update status</button>
+          </form>
+          <a class="btn danger block" href="{% url 'posts:post_delete' post.pk %}">Delete</a>
+        {% else %}
+          {% if can_message %}<a class="btn primary block" href="{% url 'inbox:start' post.pk %}"><svg class="i"><use href="#i-chat"/></svg>Message</a>{% endif %}
+          {% if show_full_contact and post.is_open %}
+            <a class="btn block" href="tel:{{ post.phone }}"><svg class="i"><use href="#i-phone"/></svg>Call {{ post.phone }}</a>
+            {% with wa=post.phone|cut:"+"|cut:" "|cut:"-" %}{% if wa|length == 10 or wa|length == 12 %}
+            <a class="btn block" target="_blank" rel="noopener noreferrer" href="https://wa.me/{% if wa|length == 10 %}91{% endif %}{{ wa }}?text={{ 'Hi, I saw your listing on Campusly: '|urlencode }}{{ post.title|urlencode }}">WhatsApp</a>
+            {% endif %}{% endwith %}
+          {% elif not user.is_authenticated %}
+            {% if phone_display %}<p class="muted">Phone: {{ phone_display }}</p>{% endif %}
+            <a class="btn primary block" href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}">Log in to contact</a>
+            <a class="btn block" href="{% url 'accounts:register' %}?next={{ request.path|urlencode }}">Create a free account</a>
+          {% endif %}
+          {% if user.is_authenticated %}
+          <form method="post" action="{% url 'posts:toggle_save' post.pk %}">{% csrf_token %}<button class="btn block"><svg class="i"><use href="#i-heart"/></svg>{% if post.is_saved %}Saved. Remove{% else %}Save listing{% endif %}</button></form>
+          {% endif %}
+        {% endif %}
+        </div>
+      </div>
+      <div class="card">
+        <div class="row">
+          <img class="avatar md" src="{% if post.user.profile.profile_photo %}{{ post.user.profile.profile_photo.url }}{% else %}{% static 'img/brand/avatar.svg' %}{% endif %}" alt="">
+          <div>
+            {% if post.user.profile.public_profile %}<a href="{% url 'accounts:public_profile' post.user.username %}"><strong>{{ post.user.get_full_name|default:post.user.username }}</strong></a>{% else %}<strong>{{ post.user.get_full_name|default:post.user.username }}</strong>{% endif %}
+            <div class="muted small">{% if post.user.profile.college and post.user.profile.show_college %}{{ post.user.profile.college }} · {% endif %}Member since {{ post.user.date_joined|date:"M Y" }}</div>
+          </div>
+        </div>
+      </div>
+      {% if safety_tip %}<div class="alert info"><svg class="i"><use href="#i-shield"/></svg>{{ safety_tip }}</div>{% endif %}
+      {% if user.is_authenticated and not is_owner %}
+        {% if user_reported %}<p class="muted small">You reported this listing.</p>{% else %}<p class="small"><a href="{% url 'posts:report_post' post.pk %}">Report this listing</a></p>{% endif %}
+      {% endif %}
+    </aside>
+  </div>
+</div>
+{% endblock %}

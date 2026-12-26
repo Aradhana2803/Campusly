@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% load static %}
+{% block content %}
+<div class="wrap auth">
+  <div class="auth-art"><img src="{% static 'img/brand/auth.svg' %}" alt="Illustration of a study desk by a window in autumn" width="520" height="520"></div>
+  <div class="card">{% block panel %}{% endblock %}</div>
+</div>
+{% endblock %}

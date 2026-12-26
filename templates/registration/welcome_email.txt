@@ -1,0 +1,6 @@
+{% autoescape off %}Hello {{ user.first_name|default:user.username }},
+
+Welcome to Campusly. Your account is ready: find a room, sell what you no longer need, or see what is happening nearby.
+
+Campusly · Your Campus. Your Community.
+{% endautoescape %}
