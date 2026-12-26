@@ -1,83 +1,301 @@
-# Campusly
+# Campusly 🎓
 
-**Your Campus. Your Community.**
+### Your Campus. Your Community.
 
-Campusly brings student housing, a campus marketplace, events, internships and private messaging into one Django application.
+Campusly is a student-focused platform designed to simplify campus life by bringing student housing, roommate discovery, marketplace listings, events, internships, and community interactions together in one place.
 
-## Origin and credits
+Whether students are looking for accommodation, selling pre-owned items, discovering opportunities, or connecting with other students, Campusly provides a centralized space to make campus life easier and more connected.
 
-Campusly is built on **CampusHub** by [Ritesh Vishwakarma](https://github.com/RiteshhVishwakarma). [docs/CHANGELOG.md](docs/CHANGELOG.md) records what was inherited and what is new.
+---
 
-The original repository has no license file; its README said "This project is for educational use." Get the author's permission before publishing, redistributing or using it commercially, unless you are the author.
+## ✨ Features
 
-## Features
+### 👤 Student Accounts & Profiles
+- Secure user registration and login.
+- Login using username or email.
+- Password change and reset functionality.
+- Customizable student profiles with profile pictures, bio, college, interests, and location.
+- Profile visibility and messaging privacy controls.
 
-- Accounts: register, log in with username or email, change and reset password
-- Listings: roommate, flat/PG, event, internship, buy and sell, each with 1 to 5 photos
-- Marketplace item types, room type, amenities, availability and event dates
-- Search and filters (keyword, location, category, price), sorting, 15 per page
-- Saved listings, listing status (active, sold, rented, closed), 30 day expiry
-- One-to-one messages about a listing, in-app notifications
-- Student profiles with privacy settings
-- Reports, moderator overview at `/overview/`, Django admin actions
-- Light and dark themes, responsive layout
+### 🏠 Housing & Roommate Discovery
+- Create and explore roommate-finding listings.
+- Discover flats and PG accommodations.
+- Add property descriptions, location, pricing, availability, and images.
+- View room details and available amenities.
+- Search and filter housing listings.
 
-## Install
+### 🛍️ Student Marketplace
+- Buy and sell items within the student community.
+- Categories include electronics, books, furniture, clothing, stationery, sports, and accessories.
+- Create listings with descriptions, prices, and images.
+- Update listing status when an item is sold or unavailable.
 
-Needs Python 3.12 or newer.
+### 🎉 Events & Campus Activities
+- Discover campus events, workshops, cultural activities, and sports events.
+- Publish events with descriptions, dates, locations, and images.
+- Explore activities happening within the student community.
+
+### 💼 Internships & Opportunities
+- Share and discover internship opportunities.
+- Explore listings across different fields.
+- View opportunity descriptions, locations, and relevant details.
+
+### 💬 Messaging & Notifications
+- Private one-to-one student conversations.
+- Start conversations directly from listings.
+- Inbox with conversation history.
+- In-app notifications.
+- Unread message tracking.
+
+### 🔖 Listing Management & Moderation
+- Create, edit, delete, and manage personal listings.
+- Save interesting listings for later.
+- Report inappropriate listings.
+- Listing statuses such as Active, Sold, Rented, and Closed.
+- Automatic listing expiry through management commands.
+- Moderator tools and Django administration panel.
+
+### 🎨 User Experience
+- Responsive interface for different screen sizes.
+- Light and dark themes.
+- Reusable UI components.
+- Custom branding, typography, and illustrations.
+
+---
+
+## 🛠️ Technology Stack
+
+| Component | Technology |
+|---|---|
+| Backend | Python, Django |
+| Frontend | HTML, CSS, JavaScript |
+| Templating | Django Templates |
+| Development Database | SQLite |
+| Production Database | PostgreSQL |
+| Media Storage | Cloudinary |
+| Static Files | WhiteNoise |
+| Production Server | Gunicorn |
+| Deployment | Render |
+
+---
+
+## 📁 Project Structure
+
+```text
+campusly/
+│
+├── accounts/                 # Authentication and student profiles
+│
+├── core/                     # Landing page and dashboard
+│
+├── posts/                    # Housing, marketplace, events and internships
+│
+├── inbox/                    # Messaging and notifications
+│
+├── campusly/                 # Main Django project configuration
+│   ├── settings/
+│   │   ├── base.py
+│   │   ├── development.py
+│   │   └── production.py
+│   ├── urls.py
+│   ├── wsgi.py
+│   └── asgi.py
+│
+├── templates/                # HTML templates
+├── static/                   # CSS, JavaScript, fonts and assets
+├── media/                    # Development media uploads
+│
+├── docs/                     # Project documentation
+├── manage.py
+├── requirements.txt
+├── build.sh
+├── render.yaml
+├── .env.example
+└── README.md
+```
+
+---
+
+## 🚀 Getting Started
+
+Follow these steps to run Campusly on your local machine.
+
+### Prerequisites
+
+Make sure you have the following installed:
+
+- Python 3.12 or newer
+- pip
+- Git (optional)
+
+### 1. Download the Repository
 
 ```bash
-python -m venv env
-source env/bin/activate        # Windows: env\Scripts\activate
+git clone https://github.com/Aradhana2803/Campusly.git
+cd Campusly
+```
+
+Alternatively, download the repository as a ZIP file and extract it.
+
+Make sure you are inside the project directory containing `manage.py` and `requirements.txt`.
+
+### 2. Create a Virtual Environment
+
+```bash
+python3 -m venv venv
+```
+
+### 3. Activate the Virtual Environment
+
+**macOS / Linux**
+
+```bash
+source venv/bin/activate
+```
+
+**Windows**
+
+```bash
+venv\Scripts\activate
+```
+
+### 4. Install Dependencies
+
+```bash
 pip install -r requirements.txt
+```
+
+### 5. Apply Database Migrations
+
+```bash
 python manage.py migrate
-python manage.py seed_data     # optional sample data
+```
+
+### 6. Load Sample Data (Optional)
+
+```bash
+python manage.py seed_data
+```
+
+Sample login credentials:
+
+```text
+Username: seed_user_1
+Password: seedpass123
+```
+
+These credentials are intended for local development and testing only.
+
+### 7. Start the Development Server
+
+```bash
 python manage.py runserver
 ```
 
-On Windows you can double-click `run_campusly.bat`.
+Open your browser and visit:
 
-Development needs no `.env`: it uses SQLite, stores uploads in `media/` and prints email to the console.
+**http://127.0.0.1:8000/**
 
-Sample logins after `seed_data`: `seed_user_1` to `seed_user_30`, password `seedpass123`. Never seed a public site.
+---
 
-Staff account: `python manage.py createsuperuser`.
+## ⚙️ Environment Configuration
 
-## Database
+Campusly uses environment variables to manage application settings and external services.
 
-SQLite in development, PostgreSQL in production through `DATABASE_URL`. To upgrade an existing CampusHub database, back it up and run `python manage.py migrate`. Existing users and posts are kept.
+An `.env.example` file is provided as a reference.
 
-## Environment variables
+For local development, create a `.env` file and configure the required values.
 
-See [.env.example](.env.example) and [DEPLOYMENT.md](DEPLOYMENT.md).
-
-## Architecture
-
-```
-campusly/     settings (base, development, production), URLs
-core/         landing page, dashboard, overview, rate limiter
-accounts/     registration, login, profiles, passwords
-posts/        listings, photos, saves, reports, expiry
-inbox/        conversations, messages, notifications
-templates/    pages; reusable pieces in templates/components/
-static/       css/campusly.css (design tokens), js, fonts, brand artwork
-```
-
-Server-rendered Django templates, plain CSS and a little JavaScript. There is no public API.
-
-## Commands
-
-| Command | Purpose |
+| Variable | Description |
 |---|---|
-| `python manage.py test` | Run tests |
-| `python manage.py seed_data [--clear]` | Add or remove sample data |
-| `python manage.py expire_posts [--dry-run]` | Expire listings older than 30 days (run daily) |
-| `python manage.py create_missing_profiles` | Repair users without a profile |
+| `DJANGO_ENV` | Django environment |
+| `SECRET_KEY` | Django secret key |
+| `DEBUG` | Debug mode configuration |
+| `DATABASE_URL` | Database connection URL |
+| `ALLOWED_HOSTS` | Allowed application hosts |
+| `CSRF_TRUSTED_ORIGINS` | Trusted CSRF origins |
+| `CLOUDINARY_CLOUD_NAME` | Cloudinary cloud name |
+| `CLOUDINARY_API_KEY` | Cloudinary API key |
+| `CLOUDINARY_API_SECRET` | Cloudinary API secret |
+| `EMAIL_HOST` | SMTP email server |
 
-## Testing
+**Important:** Never commit your actual `.env` file, secret keys, passwords, or API credentials to GitHub.
 
-`python manage.py test` covers accounts, listings, permissions, uploads, search, saves, notifications, messaging, moderation and seeding. Results and gaps are in [docs/AUDIT.md](docs/AUDIT.md).
+---
 
-## Assets
+## 🧑‍💻 Useful Django Commands
 
-Logo and illustrations in `static/img/brand/` are original artwork made for Campusly. Fonts are Plus Jakarta Sans and Playfair Display (SIL OFL, licenses in `static/fonts/`). Sample photo sources are in `media/posts/CREDITS.md`, which does not list every file there.
+| Command | Description |
+|---|---|
+| `python manage.py runserver` | Start the development server |
+| `python manage.py migrate` | Apply database migrations |
+| `python manage.py makemigrations` | Create migration files |
+| `python manage.py createsuperuser` | Create an admin account |
+| `python manage.py test` | Run application tests |
+| `python manage.py seed_data` | Load sample data |
+| `python manage.py seed_data --clear` | Clear sample data |
+| `python manage.py expire_posts` | Expire old listings |
+| `python manage.py expire_posts --dry-run` | Preview listing expiry |
+| `python manage.py create_missing_profiles` | Create missing user profiles |
+
+---
+
+## 🌐 Deployment
+
+Campusly is configured for deployment using **Render**.
+
+The repository includes a `render.yaml` Blueprint configuration.
+
+### Deployment Steps
+
+1. Push the project to a GitHub repository.
+2. Create an account on [Render](https://render.com/).
+3. Select **New → Blueprint**.
+4. Connect your GitHub repository.
+5. Configure the required environment variables.
+6. Provide Cloudinary credentials for media storage.
+7. Apply the Blueprint and wait for deployment to complete.
+8. Open the generated application URL.
+
+### Production Configuration
+
+- **Application Server:** Gunicorn
+- **Database:** PostgreSQL
+- **Media Storage:** Cloudinary
+- **Static Files:** WhiteNoise
+- **Hosting:** Render
+
+For additional deployment instructions, refer to `DEPLOYMENT.md`.
+
+---
+
+## 🧪 Testing
+
+Run the Django test suite:
+
+```bash
+python manage.py test
+```
+
+Tests cover different application components, including accounts, listings, permissions, uploads, search, saved listings, notifications, messaging, and moderation.
+
+---
+
+## 🔮 Future Enhancements
+
+- Intelligent roommate matching.
+- Real-time messaging and notifications.
+- Advanced search and personalized recommendations.
+- Location-based accommodation discovery.
+- Email and push notification integration.
+- Improved scalability and performance.
+
+---
+
+<p align="center">
+  <strong>Campusly 🎓</strong>
+  <br>
+  Your Campus. Your Community.
+  <br><br>
+  Made to make student life simpler and more connected.
+</p>
